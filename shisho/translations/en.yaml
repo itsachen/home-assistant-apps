@@ -1,0 +1,25 @@
+configuration:
+  networkdisks:
+    name: Network shares
+    description: >-
+      SMB shares to mount, separated by commas, such as
+      //192.168.1.10/media/books. Each one appears in Shisho as /mnt/ plus the
+      last part of its path, here /mnt/books.
+  cifsusername:
+    name: Network share username
+    description: Leave empty for shares that allow guests.
+  cifspassword:
+    name: Network share password
+  cifsdomain:
+    name: Network share domain
+    description: Only needed if your server uses one.
+  puid:
+    name: User ID
+    description: >-
+      User that Shisho runs as. Keep 0 (root) unless your media folder in Home
+      Assistant belongs to another user.
+  pgid:
+    name: Group ID
+    description: Group that Shisho runs as. Keep 0 (root) unless you changed the user ID.
+network:
+  5173/tcp: Web interface

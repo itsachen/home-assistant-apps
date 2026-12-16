@@ -1,0 +1,38 @@
+name: Shisho
+version: "0.14.2"
+slug: shisho
+description: Self-hosted library for ebooks, audiobooks, and comics
+url: https://github.com/itsachen/home-assistant-apps/tree/main/shisho
+arch:
+  - aarch64
+  - amd64
+webui: "http://[HOST]:[PORT:5173]"
+ports:
+  5173/tcp: 5173
+map:
+  # Mounted at /config: database, plugins, cache, and optional shisho.yaml.
+  - type: app_config
+    read_only: false
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+# Both are needed to mount SMB shares.
+privileged:
+  - SYS_ADMIN
+  - DAC_READ_SEARCH
+# Shisho's SQLite database has to be copied while the app is stopped.
+backup: cold
+# The cache can be regenerated, and parts of it have no size limit.
+backup_exclude:
+  - "*_shisho/cache"
+options:
+  puid: 0
+  pgid: 0
+schema:
+  networkdisks: str?
+  cifsusername: str?
+  cifspassword: password?
+  cifsdomain: str?
+  puid: int(0,)
+  pgid: int(0,)
