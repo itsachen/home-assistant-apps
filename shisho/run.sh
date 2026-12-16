@@ -43,6 +43,9 @@ fi
 JWT_SECRET=$(cat /data/jwt_secret)
 export JWT_SECRET
 
+# Serves the Home Assistant sidebar page (see ingress.conf).
+nginx
+
 # The image's own entrypoint can't run Shisho as root (uid 0), which is the
 # default here because Home Assistant's media and share folders belong to root.
 chown -R "$PUID:$PGID" /config

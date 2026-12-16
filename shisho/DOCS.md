@@ -22,6 +22,16 @@ either way.
 | Network storage added in Home Assistant | `/media/<name>` or `/share/<name>` |
 | Home Assistant's own disk | `/media/...` or `/share/...` |
 
+## Sidebar
+
+To open Shisho from Home Assistant's sidebar, turn on **Show in sidebar** on the
+app's page. Only Home Assistant admins see it there. You still sign in with your
+Shisho account.
+
+Copy links for e-readers, sharing, and invites from Shisho's own address, not
+from the sidebar. Links copied from the sidebar point to Home Assistant and
+don't work.
+
 ## Network shares
 
 ```yaml
@@ -53,8 +63,8 @@ put a `shisho.yaml` file in the same folder and restart the app.
 
 ## Remote access and e-readers
 
-Shisho has to be at the root of its own address, such as
-`https://books.example.com`. That is why it opens in its own tab and not inside
-Home Assistant.
+To reach Shisho without going through Home Assistant, forward an address to port
+5173. Shisho has to be at the root of that address, such as
+`https://books.example.com`, not `https://example.com/books`.
 
 Kobo sync needs port 5173 to stay as it is, unless you use a reverse proxy.
